@@ -1,0 +1,4 @@
+interface:
+  display_name: "Board Seat Copilot"
+  short_description: "Evaluate founders, board seats, advisory roles and AI ventures."
+  default_prompt: "Evaluate this opportunity and draft a warm, noncommittal response."

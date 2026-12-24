@@ -1,0 +1,4 @@
+interface:
+  display_name: "Girl Talk"
+  short_description: "Confident, playful and direct dating texts"
+  default_prompt: "Girl Talk: help me respond to this conversation."

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Financial Planner"
+  short_description: "Analyze spending, debt, cash flow and tax estimates"
