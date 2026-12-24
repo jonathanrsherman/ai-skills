@@ -1,0 +1,4 @@
+interface:
+  display_name: "Toastmasters"
+  short_description: "Prepare speeches, Q&A, Table Topics and evaluations"
+  default_prompt: "Prepare me for my next Toastmasters meeting."

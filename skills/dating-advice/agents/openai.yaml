@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dating Advice"
+  short_description: "Direct, confident dating and relationship coaching"
+  default_prompt: "Analyze this dating interaction and recommend a confident, respectful response."
