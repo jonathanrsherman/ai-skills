@@ -17,6 +17,10 @@ description: >
   visualize the Job Search Tracker dataset.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Job Applications Dashboard Skill
 
 A skill for turning the Job Search Tracker (~1,447 historical applications)
@@ -54,13 +58,13 @@ clarifying questions unless the use case is fundamentally unclear.
 
 ## Step 1 — Load the Data
 
-Primary data lives at `/mnt/project/Jonathan_Shermans_Job_Search_Tracker.xlsx`,
+Primary data lives at `inputs/Jonathan_Shermans_Job_Search_Tracker.xlsx`,
 sheet `Applications`. Always load fresh — Jonathan updates this regularly.
 
 ```python
 import pandas as pd
 df = pd.read_excel(
-    '/mnt/project/Jonathan_Shermans_Job_Search_Tracker.xlsx',
+    'inputs/Jonathan_Shermans_Job_Search_Tracker.xlsx',
     sheet_name='Applications', engine='openpyxl',
 )
 df = df.dropna(subset=['Company'])
@@ -86,11 +90,11 @@ df['ATS Score'] = pd.to_numeric(df['ATS Score'], errors='coerce')
 | Added to Teal | str | Y/N flag |
 
 **Secondary data (load only when the use case needs it):**
-- `/mnt/project/Jonathan_Shermans_Target_Companies.xlsx` — target list & recruiters
-- `/mnt/project/Jonathan_Sherman_Contact_Book_Cleaned_20260517.csv` — 43,471 contacts (network cross-ref)
-- `/mnt/project/Jonathan_Shermans_Workday_Skills.xlsx` — curated skill master list
+- `inputs/Jonathan_Shermans_Target_Companies.xlsx` — target list & recruiters
+- `inputs/Jonathan_Sherman_Contact_Book_Cleaned_20260517.csv` — 43,471 contacts (network cross-ref)
+- `inputs/Jonathan_Shermans_Workday_Skills.xlsx` — curated skill master list
 - `JobScan Skills` sheet inside the tracker — controlled vocabulary for JD matching
-- `/mnt/project/Jonathan_Sherman_s_Resume__2-Pages_.docx` — default resume for resume_match
+- `inputs/Jonathan_Sherman_s_Resume__2-Pages_.docx` — default resume for resume_match
 
 ---
 
@@ -133,7 +137,7 @@ the JobScan vocabulary. Compute:
 4. **Network coverage** — does Jonathan have contacts at the target company?
 
 ### resume_match
-Default resume: `/mnt/project/Jonathan_Sherman_s_Resume__2-Pages_.docx`. Read
+Default resume: `inputs/Jonathan_Sherman_s_Resume__2-Pages_.docx`. Read
 via `python-docx`, extract text, match against vocabulary. Output three
 buckets:
 1. **High-leverage matches** — on resume AND high-frequency in apps
@@ -156,7 +160,7 @@ chart if it earns its place, one CTA at the end.
 ### Table
 Markdown table, ≤ 8 columns, ≤ 15 rows. Sort by relevance (usually
 descending count or ATS Score). For larger result sets, save to
-`/mnt/user-data/outputs/` and call `present_files`.
+`outputs/` and give the finished files to Jonathan.
 
 ### Chart
 Use `chart_display_v0` for time-series, distributions, comparisons. Defaults:

@@ -1,0 +1,51 @@
+{
+  "slides": [
+    {"type": "title", "title": "Investor Meeting", "subtitle": "Summit 2025", "date": "March 18, 2025"},
+    {"type": "section", "title": "Welcome", "name": "Steve Day", "subtitle": "SVP, Finance and Investor Relations"},
+    {"type": "content", "title": "Agenda", "eyebrow": "TODAY'S SESSION",
+     "bullets": [
+       {"label": "Introduction", "text": "Steve Day"},
+       {"label": "Strategy", "text": "Shantanu Narayen"},
+       {"label": "Business Professionals & Consumers", "text": "David Wadhwani"},
+       {"label": "Creative Professionals & Creators", "text": "Anil Chakravarthy"},
+       {"label": "Q&A", "text": "Leadership panel"}
+     ]},
+    {"type": "table", "title": "Q1 FY2025 Results", "eyebrow": "FINANCIAL PERFORMANCE",
+     "headers": ["", "Results", "YoY Growth"],
+     "rows": [
+       ["Total Revenue", "$5.71 billion", "10% YoY"],
+       ["Digital Media Ending ARR", "$17.63 billion", "12.6% YoY"],
+       ["Digital Media segment revenue", "$4.23 billion", "12% YoY"],
+       ["Digital Experience segment revenue", "$1.41 billion", "10% YoY"],
+       ["Earnings per share", "GAAP $4.14 / Non-GAAP $5.08", ""]
+     ],
+     "footnote": "Targets assume non-GAAP operating margin. Reconciliations are included in the Appendix."},
+    {"type": "stats", "title": "Creativity is the new productivity", "eyebrow": "ADOBE ACROBAT",
+     "stats": [
+       {"value": "~650M", "label": "Monthly active Acrobat users"},
+       {"value": "~3T", "label": "PDFs in the world"},
+       {"value": ">400B", "label": "Documents opened in Acrobat annually"},
+       {"value": "~50B", "label": "Visual documents created"}
+     ],
+     "footnote": "Source: Adobe internal data, FY2024."},
+    {"type": "three_pillar", "title": "Adobe will accelerate success through customer-focused innovation",
+     "pillars": [
+       {"heading": "Business Professionals & Consumers",
+        "bullets": ["AI-powered, quick & easy apps", "Stand out through Creativity & Productivity", "Trusted document experiences"]},
+       {"heading": "Creative Professionals & Creators",
+        "bullets": ["Power & precision for creative visions", "Across any media type and surface", "Foundation models for creative work"]},
+       {"heading": "Marketing Professionals",
+        "bullets": ["Customer Experience Orchestration", "Create, deliver and optimize", "Personalized digital experiences"]}
+     ]},
+    {"type": "two_col", "title": "Adobe's AI strategy", "eyebrow": "STRATEGY",
+     "columns": [
+       {"heading": "Apps & Interfaces",
+        "bullets": ["Deeply integrate into existing products", "Launch new apps & services", "Reach billions of users"]},
+       {"heading": "Agent Orchestration",
+        "bullets": ["Create and orchestrate agents", "Reason and perform tasks to achieve goals", "Category-leading, commercially safe"]}
+     ]},
+    {"type": "callout", "title": "How we win", "statement": "Creativity & Productivity for all with unparalleled distribution and creative power",
+     "bullets": ["Product innovation to lead categories", "Scaled, differentiated enterprise routes to market", "Exceptional brand and global reach"]},
+    {"type": "closing", "title": "Thank you"}
+  ]
+}

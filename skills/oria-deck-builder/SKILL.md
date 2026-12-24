@@ -13,6 +13,10 @@ description: >
   them with the general pptx skill alone.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Oria Deck Builder
 
 Oria is a PowerPoint add-in that uses AI to design slides from plain-text instructions.
@@ -98,22 +102,18 @@ See `references/design-principles.md` for how to write strong, consultant-qualit
 
 Once all Oria instructions are ready:
 
-1. **Unpack the template:**
-   ```bash
-   python scripts/office/unpack.py template.pptx unpacked/
+1. **Write the instructions** to `work/instructions.json`, a list with one object per slide:
+   ```json
+   [{"title": "Slide title", "description": "Page Description text",
+     "content": "Page Content text", "charts": "Page Charts spec, or leave this key out"}]
    ```
 
-2. **Duplicate the template slide** once per additional slide (N slides → N−1 duplications):
+2. **Build the deck.** The script copies the first template slide once per instruction and fills the largest
+   text placeholder with the full block, one paragraph per line:
    ```bash
-   python scripts/add_slide.py unpacked/ --source-slide 1
+   python3 scripts/build_instructions.py template.pptx work/instructions.json outputs/[Client]_Oria_Instructions_[Year].pptx --name "Presentation name"
    ```
-   Collect the relationship IDs (`rId`) returned by each call.
-
-3. **Assign unique slide IDs** — rewrite `<p:sldIdLst>` in `presentation.xml` with
-   sequential IDs starting at 256 to avoid duplicate ID errors.
-
-4. **Inject instructions** — for each `slide{N}.xml`, replace the content placeholder's
-   `<p:txBody>` with the full instructions block, one `<a:p>` element per line:
+   Each slide then holds:
    ```
    == [PRESENTATION NAME], SLIDE N — [Slide Title] ==
 
@@ -124,21 +124,14 @@ Once all Oria instructions are ready:
    [Page Content text]
 
    === PAGE CHARTS ===
-   [Page Charts spec — omit this section if no chart]
+   [Page Charts spec, left out when there is no chart]
    ```
 
-5. **Clean and pack:**
-   ```bash
-   python scripts/clean.py unpacked/
-   python scripts/office/pack.py unpacked/ output.pptx --original template.pptx
-   ```
+3. **Check it:** `python3 scripts/office.py validate` and `python3 scripts/office.py text` on the output.
 
-6. **Save** to the workspace as `[Client]_Oria_Instructions_[Year].pptx`
+4. **Save** to the workspace as `[Client]_Oria_Instructions_[Year].pptx`
 
-> **Note:** The scripts above come from the `pptx` skill toolkit
-> (`scripts/office/unpack.py`, `scripts/add_slide.py`, `scripts/clean.py`,
-> `scripts/office/pack.py`). If those aren't available, use `python-pptx` to
-> accomplish the same steps.
+> **Needs:** `pip install python-pptx`.
 
 ---
 

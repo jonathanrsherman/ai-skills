@@ -11,6 +11,10 @@ description: >
   is needed — never start from scratch when the Return Records template is available.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Return Records Deck Builder
 
 Produces business case PPTX decks in Jonathan Sherman's exact Return Records brand format.
@@ -123,16 +127,16 @@ Write content for each selected slide following these rules:
 
 ### Step 6 — Build the PPTX
 
-Read the PPTX skill at `/mnt/skills/public/pptx/SKILL.md` and the editing guide at `/mnt/skills/public/pptx/editing.md`.
+If this tool has its own pptx skill, read it and its editing guide first.
 
 **Workflow:**
-1. Unpack the template: `python3 /mnt/skills/public/pptx/scripts/office/unpack.py Return_Records_Business_Case_Template.pptx unpacked/`
+1. Unpack the template: `python3 scripts/office.py unpack Return_Records_Business_Case_Template.pptx unpacked/`
 2. Identify which slide XML files map to the selected layouts (slide1.xml through slide14.xml)
 3. Duplicate needed slide XMLs and rename in sequence for the output deck
 4. Edit content in each XML — replace all lorem ipsum placeholders with real content
 5. Preserve all formatting, shapes, colors, and fonts from the original template
 6. Do NOT change font colors, background colors, or layout geometry
-7. Pack to output: `python3 /mnt/skills/public/pptx/scripts/office/pack.py unpacked/ output.pptx`
+7. Pack to output: `python3 scripts/office.py pack unpacked/ output.pptx`
 
 **Critical substitution rules:**
 - Replace `Lorem ipsum dolor` section headers → actual section titles
@@ -149,13 +153,13 @@ Read the PPTX skill at `/mnt/skills/public/pptx/SKILL.md` and the editing guide 
 
 ```bash
 # Text check
-extract-text output.pptx | grep -iE "lorem|ipsum|\bTODO|\[insert|0\.00|00,000"
+python3 scripts/office.py text output.pptx | grep -iE "lorem|ipsum|\bTODO|\[insert|0\.00|00,000"
 ```
 
 Fix any placeholders that survived. Then convert to images and inspect visually:
 
 ```bash
-python3 /mnt/skills/public/pptx/scripts/office/soffice.py --headless --convert-to pdf output.pptx
+python3 scripts/office.py pdf output.pptx
 pdftoppm -jpeg -r 150 output.pdf slide
 ```
 
@@ -170,10 +174,10 @@ View each slide image. Check for:
 If the user wants a PDF alongside the PPTX:
 
 ```bash
-python3 /mnt/skills/public/pptx/scripts/office/soffice.py --headless --convert-to pdf output.pptx
+python3 scripts/office.py pdf output.pptx
 ```
 
-Copy final files to `/mnt/user-data/outputs/` and call `present_files`.
+Copy final files to `outputs/` and give the finished files to Jonathan.
 
 ---
 
