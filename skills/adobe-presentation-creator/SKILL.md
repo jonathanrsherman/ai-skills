@@ -13,6 +13,10 @@ description: >
   hand-build Adobe slides from scratch when this skill is available.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Adobe Presentation Creator
 
 Turns any content into a presentation that matches the **Adobe Summit Investor Meeting** template —
@@ -58,11 +62,11 @@ typed inline. Eyebrow labels are small-caps-feel ALL-CAPS in red above the title
    ```
 5. **QA** (required): convert to images and visually inspect.
    ```bash
-   python /mnt/skills/public/pptx/scripts/office/soffice.py --headless --convert-to pdf output.pptx
+   python3 scripts/office.py pdf output.pptx
    rm -f slide-*.jpg && pdftoppm -jpeg -r 100 output.pdf slide
    ```
    Check: text fits its box, no overflow, bullets render, footnotes clear the footer logo.
-6. **Deliver** the PPTX (and PDF if asked) via present_files.
+6. **Deliver** the PPTX (and PDF if asked) to Jonathan.
 
 ## Slide-type catalog
 
@@ -116,6 +120,9 @@ Each slide is one object in `spec["slides"]` with a `"type"`. Common fields: `ti
 - Headlines short; let bullets carry detail. Don't overfill — Adobe slides breathe.
 
 ## Assets (in `assets/`)
+
+**Missing for now.** The three image files below could not be exported from Claude. Add them to `assets/` to get
+the ribbon and logo. Until then the builder runs and uses plain red and white backgrounds.
 
 - `title_ribbon.png` — full-bleed title background (red + ribbon, crop-marks cleaned)
 - `section_ribbon.png` — right-side diagonal ribbon for dividers

@@ -13,6 +13,10 @@ description: >
   production.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Cover Letter Builder — Jonathan Sherman
 
 Produces a tailored, exact-format DOCX + PDF cover letter from any job description, matching
@@ -135,21 +139,21 @@ Select the **2–3 strongest proof points** that map directly to the JD's top re
 
 ### Step 4 — Build the DOCX
 
-Run the build script:
+Run the build script (needs Node and `npm install docx`):
 
 ```bash
-node /mnt/skills/user/cover-letter-builder/scripts/build_cover_letter.js \
+node scripts/build_cover_letter.js \
   --company "Spotify AB" \
   --attn "Human Resources Team" \
   --street "Regeringsgatan 19" \
   --citystate "111 53 Stockholm, Sweden" \
   --salutation "To Whom It May Concern" \
   --date "05 May 2026" \
-  --bodyfile /home/claude/body.txt \
-  --out "/mnt/user-data/outputs/Jonathan_Sherman_Cover_Letter__Spotify_.docx"
+  --bodyfile work/body.txt \
+  --out "outputs/Jonathan_Sherman_Cover_Letter__Spotify_.docx"
 ```
 
-The script writes a content.json file in /home/claude/ first so the body text doesn't need
+The script writes a content.json file in work/ first so the body text doesn't need
 heavy shell escaping. The script handles:
 - Header with name + contact subline (small caps, 24pt / 12pt)
 - Date line
@@ -162,15 +166,13 @@ heavy shell escaping. The script handles:
 ### Step 5 — Validate and Generate PDF
 
 ```bash
-python /mnt/skills/public/docx/scripts/office/validate.py /mnt/user-data/outputs/[filename].docx
-python /mnt/skills/public/docx/scripts/office/soffice.py --headless --convert-to pdf \
-  /mnt/user-data/outputs/[filename].docx \
-  --outdir /mnt/user-data/outputs/
+python3 scripts/office.py validate outputs/[filename].docx
+python3 scripts/office.py pdf outputs/[filename].docx outputs/
 ```
 
 ### Step 6 — Present Files
 
-Use `present_files` with both DOCX and PDF. DOCX first.
+Deliver both DOCX and PDF. DOCX first.
 
 Naming convention: `Jonathan_Sherman_Cover_Letter__[Company]_.docx` / `.pdf`
 (double underscores around the company name, matching the existing project file convention).

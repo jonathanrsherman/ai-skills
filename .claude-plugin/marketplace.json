@@ -1,0 +1,11 @@
+{
+  "name": "jonathan-ai-skills",
+  "owner": { "name": "Jonathan Sherman" },
+  "plugins": [
+    {
+      "name": "jonathan-skills",
+      "source": "./",
+      "description": "Jonathan Sherman's own agent skills for job search, Return Records, writing and decks."
+    }
+  ]
+}

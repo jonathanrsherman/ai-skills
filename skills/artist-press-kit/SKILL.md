@@ -13,6 +13,10 @@ description: >
   explicitly.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Artist Press Kit Skill
 
 Converts any artist narrative, bio, or data into a polished PPTX press kit using the
@@ -29,7 +33,7 @@ assets/press-kit-template.pptx
 
 Copy this to your working directory before editing:
 ```bash
-cp /path/to/skill/assets/press-kit-template.pptx /home/claude/output-press-kit.pptx
+cp assets/press-kit-template.pptx work/output-press-kit.pptx
 ```
 
 ---
@@ -80,10 +84,10 @@ Follow the standard PPTX editing skill workflow:
 
 1. **Unpack** the template PPTX:
    ```bash
-   python /mnt/skills/public/pptx/scripts/office/unpack.py output-press-kit.pptx unpacked/
+   python3 scripts/office.py unpack work/output-press-kit.pptx work/unpacked/
    ```
 
-2. **Edit slide XML files** in `unpacked/ppt/slides/` — replace Lorem Ipsum placeholders
+2. **Edit slide XML files** in `work/unpacked/ppt/slides/` — replace Lorem Ipsum placeholders
    with real content. Match font sizes and text run structure from existing XML.
 
 3. **Key XML replacement targets per slide:**
@@ -95,13 +99,13 @@ Follow the standard PPTX editing skill workflow:
 
 4. **Repack**:
    ```bash
-   python /mnt/skills/public/pptx/scripts/office/pack.py unpacked/ output-press-kit.pptx
+   python3 scripts/office.py pack work/unpacked/ work/output-press-kit.pptx
    ```
 
 5. **QA** — convert to images and visually inspect:
    ```bash
-   python /mnt/skills/public/pptx/scripts/office/soffice.py --headless --convert-to pdf output-press-kit.pptx
-   pdftoppm -jpeg -r 150 output-press-kit.pdf slide
+   python3 scripts/office.py pdf work/output-press-kit.pptx work/
+   pdftoppm -jpeg -r 150 work/output-press-kit.pdf work/slide
    ```
 
 ---
@@ -118,8 +122,8 @@ Follow the standard PPTX editing skill workflow:
 
 ## Output
 
-- Save final file to `/mnt/user-data/outputs/[ArtistName]-press-kit.pptx`
-- Call `present_files` to share with user
+- Save final file to `outputs/[ArtistName]-press-kit.pptx`
+- give the finished files to Jonathan
 - Note which slides need artist photos inserted manually (image slots cannot be auto-filled without actual photo assets)
 
 ---

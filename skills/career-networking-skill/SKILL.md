@@ -13,6 +13,10 @@ description: >
   Networking Dashboard.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Career Networking Skill
 
 A skill for querying Jonathan Sherman's Career Networking Dashboard and
@@ -44,7 +48,7 @@ ask clarifying questions unless the use case is completely unclear.
 
 ## Step 1 — Search the Career Networking Dashboard
 
-Use `project_knowledge_search` to locate the dashboard and relevant contact
+Search the project files or the current workspace to locate the dashboard and relevant contact
 data. Run targeted queries based on the classified use case:
 
 ```

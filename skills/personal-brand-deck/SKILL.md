@@ -13,6 +13,10 @@ description: >
   source-reading and template steps.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Personal Brand Deck Builder
 
 Produces a polished personal brand / "digital personal site" PPTX deck for Jonathan Sherman,
@@ -57,7 +61,7 @@ Every `<a:latin typeface="..."/>` in the XML must reference `Cormorant Garamond`
 ## Template Reference
 
 **File:** `Jonathan_Sherman_Presentation_Template.pptx`
-**Upload path:** `/mnt/user-data/uploads/Jonathan_Sherman_Presentation_Template.pptx`
+**Upload path:** `inputs/Jonathan_Sherman_Presentation_Template.pptx`
 **Total slides:** 64
 **Dimensions:** Widescreen 16:9
 **Footer pattern on all content slides:** `Jonathan Sherman  |  Page N` (bottom center)
@@ -149,13 +153,13 @@ Never edit the photos or backgrounds on these slides.
 
 | File | Extract |
 |------|---------|
-| `/mnt/project/Jonathan_Sherman_s_Resume.docx` | All roles, dates, metrics, skills, certs, education |
-| `/mnt/project/Jonathan_Sherman_-_LLM_Personalization_and_Writing_Assistant__v2_.docx` | Voice, tone, self-description |
-| `/mnt/project/Jonathan_Shermans_Email_Correspondence.pdf` | Communication style |
-| `/mnt/project/World_Economic_Forum_Report.pdf` | WEF context, enterprise AI framing |
+| `inputs/Jonathan_Sherman_s_Resume.docx` | All roles, dates, metrics, skills, certs, education |
+| `inputs/Jonathan_Sherman_-_LLM_Personalization_and_Writing_Assistant__v2_.docx` | Voice, tone, self-description |
+| `inputs/Jonathan_Shermans_Email_Correspondence.pdf` | Communication style |
+| `inputs/World_Economic_Forum_Report.pdf` | WEF context, enterprise AI framing |
 
 ```bash
-cat /mnt/project/Jonathan_Sherman_s_Resume.docx
+pandoc -t plain inputs/Jonathan_Sherman_s_Resume.docx
 ```
 
 ---
@@ -383,12 +387,12 @@ Before moving to the build step, verify:
 
 ### Step 1 — Read Sources
 ```bash
-cat /mnt/project/Jonathan_Sherman_s_Resume.docx
+pandoc -t plain inputs/Jonathan_Sherman_s_Resume.docx
 ```
 Confirm all metrics match Pre-loaded Key Facts above.
 
 ### Step 2 — Read PPTX Skill
-Read `/mnt/skills/public/pptx/SKILL.md` and `/mnt/skills/public/pptx/editing.md` fully before touching any XML.
+If this tool has its own pptx skill, read it and its editing guide fully before touching any XML.
 
 ### Step 3 — Write Slide Content
 Write complete text for all 14 slides. Rules:
@@ -401,10 +405,8 @@ Write complete text for all 14 slides. Rules:
 
 ### Step 4 — Unpack Template
 ```bash
-cp /mnt/user-data/uploads/Jonathan_Sherman_Presentation_Template.pptx /home/claude/
-python3 /mnt/skills/public/pptx/scripts/office/unpack.py \
-    /home/claude/Jonathan_Sherman_Presentation_Template.pptx \
-    /home/claude/template_unpacked/
+cp inputs/Jonathan_Sherman_Presentation_Template.pptx work/
+python3 scripts/office.py unpack work/Jonathan_Sherman_Presentation_Template.pptx work/template_unpacked/
 ```
 
 ### Step 5 — Assemble Output Deck
@@ -419,29 +421,26 @@ python3 /mnt/skills/public/pptx/scripts/office/unpack.py \
 
 ### Step 6 — Pack, QA, Inspect
 ```bash
-python3 /mnt/skills/public/pptx/scripts/office/pack.py \
-    /home/claude/output_unpacked/ \
-    /home/claude/Jonathan_Sherman_Personal_Brand_Deck.pptx
+python3 scripts/office.py pack work/output_unpacked/ work/Jonathan_Sherman_Personal_Brand_Deck.pptx
 
 # Content check
-extract-text /home/claude/Jonathan_Sherman_Personal_Brand_Deck.pptx | \
+python3 scripts/office.py text work/Jonathan_Sherman_Personal_Brand_Deck.pptx | \
     grep -iE "lorem|ipsum|\bTODO|\[insert|00\+(?! *(years|months))|0\.00"
 
 # Visual check
-python3 /mnt/skills/public/pptx/scripts/office/soffice.py \
-    --headless --convert-to pdf /home/claude/Jonathan_Sherman_Personal_Brand_Deck.pptx
-rm -f /home/claude/slide-*.jpg
-pdftoppm -jpeg -r 150 /home/claude/Jonathan_Sherman_Personal_Brand_Deck.pdf /home/claude/slide
-ls -1 /home/claude/slide-*.jpg
+python3 scripts/office.py pdf work/Jonathan_Sherman_Personal_Brand_Deck.pptx work/
+rm -f work/slide-*.jpg
+pdftoppm -jpeg -r 150 work/Jonathan_Sherman_Personal_Brand_Deck.pdf work/slide
+ls -1 work/slide-*.jpg
 ```
 
 Inspect every image. Fix: overflow, overlaps, remaining placeholders, font/color deviations.
 
 ### Step 7 — Deliver
 ```bash
-cp /home/claude/Jonathan_Sherman_Personal_Brand_Deck.pptx /mnt/user-data/outputs/
+cp work/Jonathan_Sherman_Personal_Brand_Deck.pptx outputs/
 ```
-Call `present_files` with the output path.
+give the finished files to Jonathan with the output path.
 
 ---
 

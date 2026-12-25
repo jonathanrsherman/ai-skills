@@ -11,12 +11,16 @@ description: >
   tailoring, and outputs both 1-page and 2-page versions in correct Garamond formatting.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Resume Customizer — Jonathan Sherman
 
 Produces ATS-optimized, job-tailored DOCX + PDF versions of Jonathan's resume with exact formatting.
 
 ## Source Files
-- 2-page resume: `/mnt/project/Jonathan_Sherman_s_Resume.docx` (or check uploads for latest)
+- 2-page resume: `inputs/Jonathan_Sherman_s_Resume.docx` (or check uploads for latest)
 - 1-page: same file but condensed version
 - **Default: 2-page** unless user specifies 1-page
 
@@ -77,17 +81,17 @@ Use the edit-existing-document approach (unpack → edit XML → repack).
 
 **Source**: Copy the resume from project files or uploads:
 ```bash
-cp /mnt/project/Jonathan_Sherman_s_Resume.docx /home/claude/resume_base.docx
+cp inputs/Jonathan_Sherman_s_Resume.docx work/resume_base.docx
 # Or from uploads if a newer version exists:
-# cp /mnt/user-data/uploads/Jonathan_Sherman_s_Resume__2_pages_.docx /home/claude/resume_base.docx
+# cp inputs/Jonathan_Sherman_s_Resume__2_pages_.docx work/resume_base.docx
 ```
 
 **Unpack:**
 ```bash
-python /mnt/skills/public/docx/scripts/office/unpack.py resume_base.docx resume_edit/
+python3 scripts/office.py unpack work/resume_base.docx work/resume_edit/
 ```
 
-**Edit** `resume_edit/word/document.xml`:
+**Edit** `work/resume_edit/word/document.xml`:
 - Locate and replace summary text in the `<w:t>` tag within the justified paragraph after "Professional Summary:" header
 - Locate bullet `<w:t>` elements under each company section and replace text
 - Locate Skills paragraph `<w:t>` and update inline text
@@ -96,14 +100,12 @@ python /mnt/skills/public/docx/scripts/office/unpack.py resume_base.docx resume_
 
 **Repack:**
 ```bash
-python /mnt/skills/public/docx/scripts/office/pack.py resume_edit/ /mnt/user-data/outputs/Jonathan_Sherman_Resume_[CompanyName].docx --original resume_base.docx
+python3 scripts/office.py pack work/resume_edit/ outputs/Jonathan_Sherman_Resume_[CompanyName].docx
 ```
 
 ### Step 6 — Generate PDF
 ```bash
-python /mnt/skills/public/docx/scripts/office/soffice.py --headless --convert-to pdf \
-  /mnt/user-data/outputs/Jonathan_Sherman_Resume_[CompanyName].docx \
-  --outdir /mnt/user-data/outputs/
+python3 scripts/office.py pdf outputs/Jonathan_Sherman_Resume_[CompanyName].docx outputs/
 ```
 
 ### Step 7 — ATS Score Report
@@ -124,7 +126,7 @@ Recommendation: [1 sentence]
 ```
 
 ### Step 8 — Deliver Files
-Present both files using `present_files`. Name convention:
+Present both files as downloads or links. Name convention:
 - `Jonathan_Sherman_Resume_[CompanyOrRole].docx`
 - `Jonathan_Sherman_Resume_[CompanyOrRole].pdf`
 
@@ -146,4 +148,4 @@ If user requests 1-page:
 - Use `xml:space="preserve"` on any `<w:t>` with leading/trailing spaces
 - Bullets use existing `numId` references — do NOT add new numbering configs
 - Smart quotes via XML entities: `&#x2019;` for apostrophe, `&#x2014;` for em dash
-- Test with `python /mnt/skills/public/docx/scripts/office/validate.py` before PDF conversion
+- Test with `python3 scripts/office.py validate` before PDF conversion

@@ -12,6 +12,10 @@ description: >
   an interview case deck is requested — do not build slides manually without it.
 ---
 
+> **Works in every tool.** Paths are relative to this skill folder or to the current workspace.
+> `inputs/` holds files Jonathan supplies, `work/` holds scratch files and `outputs/` holds finished files.
+> Create them if they are missing. If an input file is not there, ask Jonathan for it rather than inventing its contents.
+
 # Job Application Case Deck Builder
 
 Transforms a one-line problem prompt into a polished, company-branded PowerPoint case deck. Modeled after a real Capital One product case interview deck — use it as the design and structural standard.
@@ -216,13 +220,13 @@ Optional tagline: WHITE, 12pt, centered below logo
 ### Setup
 
 ```bash
-cd /home/claude
+mkdir -p work outputs
 npm install -g pptxgenjs react react-dom react-icons sharp 2>/dev/null || true
 ```
 
 ### Critical Code Rules
 
-Follow all rules in `/mnt/skills/public/pptx/pptxgenjs.md`. Key pitfalls to avoid:
+Follow all rules in the PptxGenJS documentation, or the pptx skill if this tool has one. Key pitfalls to avoid:
 
 - **NEVER use `#` with hex colors** — use `"CD2427"` not `"#CD2427"`
 - **NEVER share option objects** between `addShape`/`addText` calls — use factory functions: `const makeShadow = () => ({...})`
@@ -268,7 +272,7 @@ async function iconToBase64Png(IconComponent, color, size = 256) {
 ## Phase 5: QA
 
 ```bash
-python /mnt/skills/public/pptx/scripts/office/soffice.py --headless --convert-to pdf output.pptx
+python3 scripts/office.py pdf output.pptx
 rm -f slide-*.jpg
 pdftoppm -jpeg -r 150 output.pdf slide
 ls -1 "$PWD"/slide-*.jpg
@@ -290,8 +294,8 @@ Fix issues, regenerate PDF, re-verify. Stop after one fix cycle unless new visib
 
 ## Output
 
-- File: `/mnt/user-data/outputs/[Company]_Case_Deck_[YYYY-MM-DD].pptx`
-- Present with `present_files` tool
+- File: `outputs/[Company]_Case_Deck_[YYYY-MM-DD].pptx`
+- Present to Jonathan as a file
 - Confirm: "Your [Company] case deck is ready — 6 slides, branded in [PRIMARY_COLOR] with [FONT_FACE]."
 
 ---
@@ -314,6 +318,6 @@ Exact values extracted from the model deck — use as calibration for any compan
 
 ## References
 
-- PPTX creation patterns: `/mnt/skills/public/pptx/pptxgenjs.md`
-- PPTX design rules: `/mnt/skills/public/pptx/SKILL.md`
+- PPTX creation patterns: the PptxGenJS documentation, or the pptx skill if this tool has one
+- PPTX design rules: the pptx skill if this tool has one
 - Model deck: `Capital_One_Bank_Product_Case_Interview.pptx` (6 slides, LAYOUT_WIDE, Helvetica, split cover)
