@@ -72,6 +72,10 @@ Made by other people, kept in `vendor/` and not installed by default. Move one i
 - `theme-factory`: Toolkit for styling artifacts with a theme
 - `web-artifacts-builder`: Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, ...
 
+## Brand kits
+
+[Brand kits](brand-kits/brand-kits.md): fonts, colors, themes, formats, symbols, shapes and objects for each brand, read from Jonathan's Figma files.
+
 ## Known gaps
 
 - `adobe-presentation-creator` still needs its ribbon and logo images. It runs without them on plain backgrounds.
