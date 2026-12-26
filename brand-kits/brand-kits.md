@@ -17,13 +17,17 @@ Design specs for each brand kit in Jonathan's Figma files, written so any AI too
 - [Box](#box)
 - [OpenAI](#openai)
 - [Figma](#figma)
+- [Thread AI](#thread-ai)
 - [Canva Kits, Brand Kits page](#canva-kits-brand-kits-page)
 - [Canva Kits, Canva Designs page](#canva-kits-canva-designs-page)
+- [AvePoint](#avepoint)
 - [Groove Kitchen](#groove-kitchen)
 - [Dentsu](#dentsu)
+- [Sierra](#sierra)
 - [Tenex](#tenex)
 - [Capgemini](#capgemini)
 - [Humana](#humana)
+- [Prodapt](#prodapt)
 
 ## Anthropic
 
@@ -270,6 +274,106 @@ Neutral: 0 `#FFFFFF`, 50 `#F6F4EF`, 100 `#EFECE5`, 200 `#E4E2DC`, 400 `#A9A8AE`,
 - **Stage Card:** 240 x 227, padding 20, gap 12. A round colored badge, title, owner, description, divider, then a data label and value.
 - **Swatch:** 124 x 123, with a 124 x 76 color block, a name and a value.
 
+## Thread AI
+
+Source: Thread AI page in the Claude Designs file, node 26:491. Eleven brand book boards built from public Thread AI pages, then an 18-page Thread AI guide. The guide's words are not summarized here.
+
+### Fonts
+
+| Role | Kit font | Stand-in |
+|---|---|---|
+| Display | Desire Pro, Regular only, never under 40 | Instrument Serif |
+| Text and interface | Inter Regular, Medium, Semi Bold | none needed |
+| Code and data | JetBrains Mono, a recommended pairing | none needed |
+
+| Style | Font | Size | Line height | Tracking |
+|---|---|---|---|---|
+| Display XXL | Display | 120 | 90% | -2% |
+| Display XL | Display | 88 | 92% | -1.5% |
+| Display L | Display | 64 | 95% | -1% |
+| Display M | Display | 46 | 95% | -0.5% |
+| H1 | Inter Medium | 44 | 110% | -3% |
+| H2 | Inter Regular | 30 | 120% | -3% |
+| H3 | Inter Semi Bold | 22 | 110% | -1% |
+| H4 | Inter Regular | 18 | 130% | 0 |
+| Body L, M, S | Inter Regular | 18, 15, 13 | 150% | 0 |
+| Label | Inter Medium | 14 | 150% | 0 |
+| Eyebrow, uppercase | Inter Regular | 12 | 150% | 2.5% |
+| Micro, uppercase | Inter Regular | 10 | 150% | 6% |
+| Code M, S | JetBrains Mono Regular | 13, 11 | 160%, 150% | 0 |
+| Metric | JetBrains Mono Medium | 40 | 100% | -2% |
+
+- Headlines are two short lines in title case, each ending in a period. The first is ink and the second graphite.
+
+### Colors
+
+Core: Paper `#F5F5F5`, Ink `#000000`, Graphite `#565656`, Signal green `#2DE264`.
+
+Neutral ramp: 50 `#FFFFFF`, 75 `#FAFAFA`, 100 `#F5F5F5`, 200 `#ECECEC`, 300 `#D6D6D6`, 400 `#B2B2B2`, 500 `#848484`, 600 `#565656`, 700 `#323232`, 800 `#232323`, 900 `#141414`, 925 `#0A0A0A`, 950 `#000000`.
+
+| Family | Meaning | 300 | 400 | 500 | 600 | 700 |
+|---|---|---|---|---|---|---|
+| Green | Success, live | `#E2FFEE` | `#B6F4CF` | `#2DE264` | `#008328` | `#004816` |
+| Blue | Info, selection | `#ECF4FF` | `#BCD7FF` | `#0068FF` | `#005CC5` | `#002C5F` |
+| Orange | Warning, paused | `#FFE5BD` | `#FFD699` | `#FF7A00` | `#884200` | `#5C2C00` |
+| Red | Error, failed | `#FFE0ED` | `#FFC7DD` | `#FF4545` | `#870000` | `#5F0000` |
+| Purple | Handoff to a person | `#F5EEFF` | `#DDC7FF` | `#893EFF` | `#6F42C1` | `#472B7A` |
+| Pink | Model calls | `#FFDFF9` | `#FFBEF3` | `#FF48DD` | `#85006C` | `#5B004A` |
+| Yellow | Pending, draft | `#FFF3B6` | `#FFEA80` | `#FFD400` | `#866F00` | `#564700` |
+
+- Charts, in order: `#1447E6`, `#00BB7F`, `#F99C00`, `#AC4BFF`, `#FF2357`.
+- Proportion: Paper 70%, Ink 20%, Graphite 8%, green under 2%.
+
+### Themes
+
+| Token | Light | Dark |
+|---|---|---|
+| surface/page | `#F5F5F5` | `#000000` |
+| surface/card | `#FFFFFF` | `#141414` |
+| surface/sunken | `#ECECEC` | `#0A0A0A` |
+| surface/inverse | `#000000` | `#F5F5F5` |
+| surface/inverse-soft | `#232323` | `#ECECEC` |
+| text/primary | `#000000` | `#F5F5F5` |
+| text/secondary | `#565656` | `#B2B2B2` |
+| text/muted | `#848484` | `#848484` |
+| text/inverse | `#FFFFFF` | `#000000` |
+| border/subtle | `#D6D6D6` | `#323232` |
+| border/default | `#B2B2B2` | `#565656` |
+| border/strong | `#232323` | `#ECECEC` |
+| signal/success | `#008328` | `#2DE264` |
+| signal/live | `#2DE264` | `#2DE264` |
+| signal/info | `#0068FF` | `#BCD7FF` |
+| signal/warning | `#FF7A00` | `#FFD699` |
+| signal/danger | `#FF4545` | `#FFC7DD` |
+| signal/handoff | `#893EFF` | `#DDC7FF` |
+| action/primary | `#000000` | `#F5F5F5` |
+
+### Formats
+
+- Desktop 1440: 12 columns, 96 margins, 24 gutters. Tablet 834: 8 columns, 48 margins, 20 gutters. Phone 390: 4 columns, 16 margins and gutters.
+- Slides 1920 x 1080 with four masters: title, statement, three-up and data. The guide pages are 840 x 1080.
+- Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
+
+### Symbols
+
+- Logomark: four blocks on an 8 by 2 grid, widths 3, 1, 2, 2, alternating bottom and top row. Flat, one color.
+- Wordmark: condensed high-contrast serif capitals. Lockup never under 96 px or 24 mm wide.
+- Clear space: one block height around the mark, two around the lockup.
+- Icons: Google Material Symbols Outlined at 24, 26 of them, plus 8 concept icons and 10 step icons that the kit marks as proposed, not official. Stroke 1.75, square caps.
+
+### Shapes
+
+- Editorial cards are square. Tags radius 4, product cards 8, app icons and modals 12, status pills fully round.
+- Hairlines 1 px. Corner brackets 1.5 px with arms of 24 to 32.
+- No shadows, except one on product overlays: 2 down, blur 8.
+
+### Objects
+
+- **Pixel thread band:** black blocks in the logomark rhythm, as a footer, divider or corner. One green block at most.
+- **Buttons:** primary, secondary, ghost and inverse. **Status pills:** completed, running, waiting on handoff, paused, failed and draft.
+- **Canvas node:** a card with a small icon, name, type and source, joined by thin lines.
+- **Data readouts:** big mono figures on black cards.
+
 ## Canva Kits, Brand Kits page
 
 Source: Brand Kits page in the Claude Designs file, node 6:293. A grid of short palette and font cards, followed by larger kits for single companies. Dentsu, Box, Tenex and Capgemini have sections of their own in this file.
@@ -404,6 +508,81 @@ Source: Canva Designs page in the Claude Designs file, node 21:539. A board of l
 
 - Disco ball, hourglass, stars and starbursts. The Not So Buona Notte poster has a woman in a black hat at a cafe table on a street lit by lamps.
 
+## AvePoint
+
+Source: AvePoint page in the Claude Designs file, node 51:245. Six brand system boards, a one-page workflow slide and three logo components. Every board footer reads: Proprietary information of AvePoint, Inc.
+
+### Fonts
+
+- Kit fonts: Inter for decks, web and product. Aptos for Microsoft 365 documents.
+
+| Style | Weight | Size at 1920 wide | Notes |
+|---|---|---|---|
+| Display | Bold | 92 | 100% line height |
+| Title | Bold | 78 | 105% line height |
+| Section | Bold | 36 | |
+| Subtitle | Italic | 21 to 25 | One line under every title |
+| Card header | Bold | 21 to 25 | Uppercase |
+| Body | Regular | 18 to 21 | |
+| Label | Bold | 19.6 | Uppercase, 8% tracking |
+| Footer | Regular | 12 | |
+
+### Colors
+
+| Name | Hex | Use |
+|---|---|---|
+| AvePoint Red | `#EE483B` | Accent bars, numbers, main button |
+| Logo mark red | `#EA493F` | Logo mark only |
+| Deep Violet | `#2F175C` | Primary surface |
+| Royal Indigo | `#403197` | Secondary surface |
+| Navy | `#21307C` | Gradient end, data tables |
+| Periwinkle | `#697AD5` | Charts, links on dark |
+| Plum | `#6B4FA0` | Middle gradient tone |
+| Electric Blue | `#3037E2` | Web buttons |
+| Midnight | `#0B0D2E` | Darkest surface |
+| Ink | `#1E1446` | Text on light |
+| Slate | `#54565A` | Wordmark, secondary text |
+| Gray | `#6B7280` | Captions |
+| Line | `#E4E2EE` | Borders |
+| Mist | `#F6F5FB` | Light background |
+| Success | `#00A878` | Status only |
+| Caution | `#E67E22` | Status only |
+| Risk | `#C0392B` | Status only |
+| Kill switch | `#3D0908` | Stop banners only |
+
+- Proportion: Deep Violet 55%, white text 20%, Indigo 15%, Red 10%. Never set body copy in red.
+- Contrast: white on Deep Violet 13.9 to 1, Ink on Mist 15.6 to 1.
+
+### Themes
+
+- **Signal sweep, covers and closers:** `#EE483B` to `#8E2A7A` to `#3A1F6E` to `#21307C`.
+- **Violet field, content slides:** `#2F175C` to `#3A1F6E` to `#403197`.
+- **Deep space, web and dashboards:** `#0B0D2E` to `#141640` to `#2F175C`.
+- **Light, documents:** Mist background, white cards, Ink text.
+
+### Formats
+
+- Slides: 1920 x 1080 with 80 margins. Title, one-sentence italic takeaway, card grid, footer with logo, copyright and page number.
+- Brand boards: 1440 wide. Titles are left aligned, and only closing slides are centered.
+
+### Symbols
+
+- Logo: a rising A made of a triangle and a circle, always red, beside a geometric wordmark. White wordmark on dark, `#54565A` on light.
+- Clear space equals the diameter of the circle. Smallest width 96 px or 25 mm.
+- With a partner, AvePoint goes on the left at the same height, with no divider and no plus sign.
+
+### Shapes
+
+- Cards radius 12, inner panels 10, badges 4 to 5, large panels 14 to 15. Lines 1 to 1.5 px.
+- Red accent bar 240 x 8 under titles.
+
+### Objects
+
+- **Stat callout:** a bold figure with a red vertical rule and an uppercase label.
+- **Numbered card:** a red header bar with a number. **Risk row:** a label with a High, Medium or Low badge.
+- **Ownership panels:** three columns. **Stop banner:** dark red with a red rule on top.
+- **Light streaks:** red to violet to blue motion lines on covers. No stock photos of people at laptops.
+
 ## Groove Kitchen
 
 Source: Brand Books page in the Claude Designs file, node 8:293. The Groove Kitchen book is node 9:293, version 1.0, October 2026. The page also holds a Russell book, covered at the end of this section.
@@ -530,6 +709,59 @@ Source: dentsu brand kit board in the Claude Designs file, node 99:504, made fro
 ### Objects
 
 - Diagrams made from live text and vectors, with an owner and a decision named on each step.
+
+## Sierra
+
+Source: Sierra page in the My Diagrams file, node 607:2. One kit board (node 610:3062) and two workflow examples. The board says: Private reference. Sierra's published guidelines require express written permission to use its brand assets.
+
+### Fonts
+
+| Style | Kit font | Size | Stand-in |
+|---|---|---|---|
+| Display | GT America | 80, -2% tracking | Inter Regular |
+| Headline | GT America | 44, -2% tracking | Inter Regular |
+| Body | GT America | 16 | Inter Regular |
+| Label | GT America Mono | 12 | Geist Mono Regular |
+
+- The workflow examples set titles in Instrument Serif at 48 and 35.
+
+### Colors
+
+| Name | Hex | Use |
+|---|---|---|
+| Sierra green | `#006838` | Logo and accent |
+| Deep green | `#05351D` | Dark backgrounds |
+| Warm white | `#F6F5F3` | Soft canvas |
+| White | `#FFFFFF` | Canvas, reversed marks |
+| Charcoal | `#302E2D` | Text, one-color logo |
+| Warm gray | `#E4E0DC` | Dividers, surfaces |
+| Pale green | `#E4EEE6` | Subtle accent surface |
+| Sky blue | `#8BBFF5` | Secondary web accent |
+| Muted text | `#625E5B` | Notes |
+
+- The workflow examples add a frame green `#0F3D2E`, canvas `#FBF9F4`, text `#14271F` and secondary text `#75807A`.
+
+### Themes
+
+- **Brand:** green header over a warm white body. **Workflow:** a dark green frame around a cream canvas with white nodes.
+
+### Formats
+
+- Kit board 1280 x 1530. Workflow boards 2400 x 1350, with a 2224 x 1048 canvas inset 88 from the left and 162 from the top.
+
+### Symbols
+
+- A flower-like symbol of looped petals, alone or with the wordmark. Eight versions: green, reversed, dark and white, as lockup and symbol.
+- Clear space: one wordmark height around the lockup, at least a third of its size around the symbol.
+- Use green where possible and white on dark or busy backgrounds.
+
+### Shapes
+
+- Kit tiles radius 6. Workflow canvas radius 18, nodes radius 20, icon tiles radius 11, inner rows radius 7. Icon lines 1.6 to 2 px.
+
+### Objects
+
+- Rounded white nodes with a small tinted icon tile, name and type, joined by thin lines. A tool bar with draft, evaluate, code, preview and publish.
 
 ## Tenex
 
@@ -714,3 +946,56 @@ Source: Humana page in the My Diagrams file, node 278:50. Workflow boards in a p
 - Evaluation card, 350 x 270: owner label, title, body.
 - Operating panel, 786 x 510: category, title, body.
 - Process cards of 420 x 260 joined by small arrows, with a colored rule over each stage.
+
+## Prodapt
+
+Source: Prodapt page in the My Diagrams file, node 1:2. Two letter-size pages and one workflow map, with a second identical set of the same frames. The footers read: Confidential. Prepared for Prodapt North America. Only the styling is listed here.
+
+### Fonts
+
+| Use | Font | Size |
+|---|---|---|
+| Page title | Space Grotesk Bold | 54 |
+| Section and card titles | Space Grotesk Bold | 20 to 30 |
+| Section tag | Space Grotesk Medium | 15 |
+| Big figure | Space Grotesk Bold | 24 to 40 |
+| Lead | Manrope Regular | 14 |
+| Body | Manrope Regular | 11 to 12.5 |
+| Label, uppercase | Manrope Bold | 9.5 to 10 |
+| Conditions in the workflow | JetBrains Mono Regular | 11 |
+
+### Colors
+
+| Name | Hex |
+|---|---|
+| Prodapt Red | `#EA262A` |
+| Ink | `#222222` |
+| Grey | `#666666` |
+| Line | `#DCDCDC` |
+| Light | `#F5F5F5` |
+| White | `#FFFFFF` |
+| Red Tint | `#FDECEC` |
+
+### Themes
+
+- White page, red titles and tags, ink table headers. Red Tint marks the highlighted card. The workflow map sits on Light.
+
+### Formats
+
+- Pages 1224 x 1584 with 64 margins and 30 between sections. Workflow map 2640 x 2519.
+
+### Symbols
+
+- The company name set in Space Grotesk Bold with a small red corner triangle. The official logo is not shown.
+
+### Shapes
+
+- Square corners on cards and tags, small pills radius 10. Lines 0.8 to 1 px, and highlighted cards have a 2 px red border.
+- Dashed lines mark other routes, dash 7 and 5 or 6 and 5. Dotted red, 2 and 5, marks feedback.
+
+### Objects
+
+- Red section tag followed by a triangle and a hairline.
+- Grid pattern of squares and diagonals with one solid red triangle, top right, 520 x 400.
+- Table with an ink header and rows that alternate white and Light.
+- Worker step: a Light bar with a red triangle bullet. Condition: a Red Tint chip in mono type.
