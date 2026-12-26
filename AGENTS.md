@@ -6,6 +6,7 @@ The one source copy of Jonathan's agent skills, shared by Claude Code, Codex and
 - `skills/<name>/SKILL.md`: Jonathan's own skills. This folder is what the plugin installs.
 - `vendor/<name>/SKILL.md`: general skills made by other people. Kept for reference and not installed by default.
 - `playbooks/`: written procedures that are not skills.
+- `brand-kits/brand-kits.md`: fonts, colors, themes, formats, symbols, shapes and objects for each brand kit. Read it before making anything in one of those looks.
 - `.claude-plugin/`: the plugin files that Claude Code reads.
 
 ## Writing style
